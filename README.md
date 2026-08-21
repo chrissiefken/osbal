@@ -11,7 +11,7 @@ OSBal is a modernized, open-source load balancer stack and configuration manager
 * **Low Footprint**: Runs comfortably on minimal hardware (e.g. Raspberry Pi with 1GB to 2GB RAM).
 * **Native Web Application Firewall (WAF)**: Block SQL injections, Cross-Site Scripting (XSS), and rate-limit abusers natively in HAProxy.
 * **Real-time Traffic Stats**: Dynamic charting, access log terminals, and simulated stress testing built right into the interface.
-* **Optional OSecure AI Sidecar**: Deep API analysis, Gemini-driven request triage, and cloud WAF sync (AWS WAF/GCP Armor) using a non-blocking asynchronous daemon sidecar.
+* **Optional [OSecure](https://osecure.io) AI Sidecar**: Deep API analysis, Gemini-driven request triage, and cloud WAF sync (AWS WAF/GCP Armor) using a non-blocking asynchronous daemon sidecar.
 
 ---
 
@@ -143,7 +143,7 @@ Go to the **Realtime Stats** page to inspect network operations:
 
 ## Optional Security Integration: OSecure AI
 
-OSbal supports optional integration with **OSecure** for advanced AI security capabilities. The integration is **100% decoupled and optional**:
+OSbal supports optional integration with [OSecure](https://osecure.io) for advanced AI security capabilities. The integration is **100% decoupled and optional**:
 * **Zero Latency Impact**: OSecure runs as a separate background sidecar daemon (`osecure-agentd`) on the load balancer host. It analyzes request events asynchronously (via log tailing), preventing any inline blocking overhead or request routing latency.
 * **Key Features**:
   * Statistical Z-score calculations to identify volumetric egress exfiltration leaks.
