@@ -15,7 +15,7 @@ if (isset($_SESSION['authenticated']) && $_SESSION['authenticated'] === true) {
     $authenticated = true;
 } else {
     // 2. API Key header auth for node-to-node communication
-    $headers = apache_request_headers();
+    $headers = function_exists('apache_request_headers') ? apache_request_headers() : array();
     $providedKey = '';
     
     if (isset($headers['X-OSBAL-API-KEY'])) {

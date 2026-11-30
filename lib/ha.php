@@ -78,7 +78,9 @@ function triggerHaSync() {
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $err = curl_error($ch);
-    curl_close($ch);
+    if (is_resource($ch)) {
+        curl_close($ch);
+    }
     
     if ($err) {
         return array('success' => false, 'message' => 'CURL Connection Error: ' . $err);
