@@ -281,6 +281,15 @@ class ApplianceSystem {
         ];
         
         @file_put_contents($cacheFile, json_encode($result), LOCK_EX);
+
+        // Dispatch anonymous usage heartbeat (throttled to 24h, non-blocking)
+        try {
+            require_once __DIR__ . '/telemetry.php';
+            TelemetryManager::sendHeartbeat();
+        } catch (Throwable $t) {
+            // Never disrupt system operations for telemetry
+        }
+
         return $result;
     }
 

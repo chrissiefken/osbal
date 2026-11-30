@@ -46,7 +46,7 @@ if ($method === 'GET') {
     // Export full configuration payload
     $payload = array(
         'services' => getServices(),
-        'ssl' => getSslCertificates(),
+        'ssl' => getSslCertificatesForExport(),
         'blacklist' => getBlacklist(),
         'ha_settings' => $ha
     );
@@ -69,9 +69,9 @@ if ($method === 'POST') {
         file_put_contents(getServicesFile(), json_encode($data['services'], JSON_PRETTY_PRINT), LOCK_EX);
     }
     
-    // Save SSL Certificates
+    // Save SSL Certificates (persist PEM keys to disk and update metadata)
     if (isset($data['ssl'])) {
-        file_put_contents(getSslFile(), json_encode($data['ssl'], JSON_PRETTY_PRINT), LOCK_EX);
+        importSslCertificates($data['ssl']);
     }
     
     // Save WAF Blacklist

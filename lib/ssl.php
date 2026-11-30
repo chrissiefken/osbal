@@ -22,6 +22,65 @@ function saveSslCertificates($certs) {
     setPendingChanges();
 }
 
+/**
+ * Export SSL certificates enriched with actual PEM content from disk for HA replication and API export
+ */
+function getSslCertificatesForExport() {
+    $certs = getSslCertificates();
+    foreach ($certs as $name => &$cert) {
+        if (!empty($cert['pemPath']) && file_exists($cert['pemPath']) && is_readable($cert['pemPath'])) {
+            $cert['pem_content'] = file_get_contents($cert['pemPath']);
+        }
+    }
+    unset($cert);
+    return $certs;
+}
+
+/**
+ * Import SSL certificates from HA sync or API payload, persisting PEM files to local disk
+ */
+function importSslCertificates($incomingCerts) {
+    if (!is_array($incomingCerts)) {
+        return false;
+    }
+
+    $certsDir = getCertsDir();
+    $updated = array();
+
+    foreach ($incomingCerts as $name => $cert) {
+        $cleanName = preg_replace('/[^a-zA-Z0-9_\-]/', '', $name);
+        if (empty($cleanName)) {
+            continue;
+        }
+
+        $localPemPath = $certsDir . $cleanName . '.pem';
+
+        // Check if certificate content was transferred
+        $pemContent = null;
+        if (!empty($cert['pem_content'])) {
+            $pemContent = $cert['pem_content'];
+        } elseif (!empty($cert['cert_pem']) && !empty($cert['key_pem'])) {
+            $pemContent = trim($cert['cert_pem']) . "\n\n" . trim($cert['key_pem']) . "\n";
+        }
+
+        if ($pemContent !== null) {
+            @file_put_contents($localPemPath, $pemContent, LOCK_EX);
+        }
+
+        // Store certificate metadata with path resolved to this local host
+        $updated[$name] = array(
+            'name' => !empty($cert['name']) ? $cert['name'] : $name,
+            'pemPath' => $localPemPath,
+            'bindIp' => isset($cert['bindIp']) ? $cert['bindIp'] : '*',
+            'bindPort' => isset($cert['bindPort']) ? intval($cert['bindPort']) : 443,
+            'targetPort' => isset($cert['targetPort']) ? intval($cert['targetPort']) : 80
+        );
+    }
+
+    file_put_contents(getSslFile(), json_encode($updated, JSON_PRETTY_PRINT), LOCK_EX);
+    return true;
+}
+
 function getCertsDir() {
     $path = '/etc/stunnel/certs/';
     if (!is_dir($path) || !is_writable($path)) {

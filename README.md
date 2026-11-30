@@ -153,6 +153,24 @@ OSbal supports optional integration with [OSecure](https://osecure.io) for advan
 
 ---
 
+## Community Telemetry & Privacy
+
+To help maintainers understand project adoption, version distribution, and hardware architectures across the open-source community, OSBal includes an anonymous telemetry heartbeat.
+
+* **Strict Zero PII Guarantee**: We collect **zero personally identifiable information**. Telemetry payloads do not contain IP addresses, hostnames, passwords, certificates, service names, domain names, or traffic payloads.
+* **Data Collected**:
+  * Anonymous random UUIDv4 (`instance_id`) generated at installation
+  * OSBal Version (e.g. `1.4.7`)
+  * System Architecture (e.g. `x86_64`, `aarch64`)
+  * Non-sensitive aggregate counts: Total configured services and total backend nodes
+* **Frequency & Delivery**: Dispatched over HTTPS via non-blocking asynchronous requests (`osecure.io`) during the daily 24-hour update check.
+* **Full Transparency & Opt-Out Control**:
+  * **Setup Wizard**: Configurable via checkbox during Step 2 of installation.
+  * **Admin Panel**: Toggle anytime under **Settings > Network & System > Community Telemetry & Privacy**.
+  * **Config File**: Set `{"enabled": false}` directly inside `config/telemetry.json`.
+
+---
+
 ## System Logging & Auditing
 
 OSbal writes all system administration actions, service reloads (HAProxy, Keepalived, Stunnel4), command execution states, and diagnostic event logs to a dedicated system log file:

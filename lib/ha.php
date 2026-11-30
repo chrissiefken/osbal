@@ -1,11 +1,13 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT'] . '/lib/global-settings.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/lib/network.php';
 
 function getHaSettingsFile() {
     return config::getConfigDir() . config::haPartner;
 }
 
 function getHaSettings() {
+    $defaultInterface = function_exists('getDefaultInterface') ? getDefaultInterface() : 'eth0';
     $file = getHaSettingsFile();
     if (file_exists($file)) {
         $content = file_get_contents($file);
@@ -16,7 +18,7 @@ function getHaSettings() {
                 'enabled' => false,
                 'role' => 'MASTER',
                 'virtual_ip' => '',
-                'interface' => 'eth0',
+                'interface' => $defaultInterface,
                 'router_id' => 51,
                 'auth_pass' => 'osbal_vrrp',
                 'partner_ip' => '',
@@ -29,7 +31,7 @@ function getHaSettings() {
         'enabled' => false,
         'role' => 'MASTER',
         'virtual_ip' => '',
-        'interface' => 'eth0',
+        'interface' => $defaultInterface,
         'router_id' => 51,
         'auth_pass' => 'osbal_vrrp',
         'partner_ip' => '',
@@ -54,7 +56,7 @@ function triggerHaSync() {
     
     $payload = array(
         'services' => getServices(),
-        'ssl' => getSslCertificates(),
+        'ssl' => getSslCertificatesForExport(),
         'blacklist' => getBlacklist(),
         'ha_settings' => $ha
     );

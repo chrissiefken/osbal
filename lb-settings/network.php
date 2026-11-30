@@ -65,5 +65,61 @@ $net = getAdminSettings();
 </div>
 
 <?php
+require_once $_SERVER['DOCUMENT_ROOT'] . '/lib/telemetry.php';
+$telemetryFeedback = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_telemetry') {
+    $enableVal = isset($_POST['telemetry_enabled']) && $_POST['telemetry_enabled'] === '1';
+    TelemetryManager::setEnabled($enableVal);
+    if ($enableVal) {
+        @TelemetryManager::sendHeartbeat(true);
+        $telemetryFeedback = '<div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: var(--success); padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem;">Anonymous telemetry enabled. Thank you for supporting OSBal!</div>';
+    } else {
+        $telemetryFeedback = '<div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); color: var(--warning); padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem;">Anonymous telemetry disabled. No usage metrics will be shared.</div>';
+    }
+}
+$isTelemetryEnabled = TelemetryManager::isEnabled();
+$instanceId = TelemetryManager::getInstanceId();
+?>
+
+<div class="card-glass" style="max-width: 650px; margin: 24px auto 0 auto;">
+    <h3 style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 16px; color: var(--accent); display:flex; align-items:center; gap:8px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        Community Telemetry & Privacy
+    </h3>
+
+    <?php echo $telemetryFeedback; ?>
+
+    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+        OSBal collects basic anonymous telemetry (version, hardware architecture, and service count) to understand community adoption and prioritize platform support. <strong>No IP addresses, hostnames, passwords, certificates, or traffic content are ever collected.</strong>
+    </p>
+
+    <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Anonymous Instance ID:</div>
+            <div style="font-family: monospace; font-size: 0.85rem; color: var(--accent);"><?php echo htmlspecialchars($instanceId); ?></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8px;">
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Telemetry Endpoint:</div>
+            <div style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);"><?php echo htmlspecialchars(TelemetryManager::getEndpoint()); ?></div>
+        </div>
+    </div>
+
+    <form method="POST" action="network.php">
+        <input type="hidden" name="action" value="update_telemetry">
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label class="checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-main); font-size: 0.9rem;">
+                <input type="checkbox" name="telemetry_enabled" value="1" <?php echo $isTelemetryEnabled ? 'checked' : ''; ?> style="width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;">
+                <span>Enable anonymous usage telemetry</span>
+            </label>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-secondary" type="submit" style="font-size: 0.85rem; padding: 8px 16px;">Save Telemetry Setting</button>
+        </div>
+    </form>
+</div>
+
+<?php
 include $_SERVER['DOCUMENT_ROOT'] . '/lib/footer.php';
 ?>

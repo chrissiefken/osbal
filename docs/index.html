@@ -4,6 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OSBal - Open Source Highly Available Loadbalancer Appliance</title>
+    <meta name="description" content="OSBal is a free, open-source visual control panel for HAProxy, Keepalived VRRP failover, and Stunnel4 SSL termination on bare metal, VMs, or Raspberry Pi.">
+    <link rel="canonical" href="https://chrissiefken.github.io/osbal/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OSBal">
+    <meta property="og:title" content="OSBal - Open Source Highly Available Loadbalancer Appliance">
+    <meta property="og:description" content="Visual control panel for HAProxy, Keepalived VRRP, and Stunnel4. Convert any physical machine, VM, or Raspberry Pi into a secure Layer 7 load-balancing appliance.">
+    <meta property="og:url" content="https://chrissiefken.github.io/osbal/">
+    <meta property="og:image" content="https://chrissiefken.github.io/osbal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OSBal - Open Source Highly Available Loadbalancer Appliance">
+    <meta name="twitter:description" content="Visual control panel for HAProxy, Keepalived VRRP, and Stunnel4. Convert any physical machine, VM, or Raspberry Pi into a secure Layer 7 load-balancing appliance.">
+    <meta name="twitter:image" content="https://chrissiefken.github.io/osbal/og-image.png">
     <style>
         /* Inlined modern.css styles */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
@@ -685,7 +700,7 @@
                 <li><a href="#api">API Docs</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#osecure-support" style="color: var(--primary); font-weight: 600;">Support</a></li>
-                <li><a href="https://github.com/chrissiefken/osbal" target="_blank" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem; border-radius: 8px;">GitHub</a></li>
+                <li><a href="https://github.com/chrissiefken/osbal" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem; border-radius: 8px;">GitHub</a></li>
             </ul>
         </nav>
 
@@ -695,7 +710,7 @@
             <p>OSBal is a visual control panel for HAProxy, Keepalived, and Stunnel4. Convert any physical machine, VM, or Raspberry Pi into a secure, layer 7 load-balancing appliance in minutes.</p>
             <div class="hero-btns">
                 <a href="#install" class="btn btn-primary">Get Started Now</a>
-                <a href="https://github.com/chrissiefken/osbal" target="_blank" class="btn btn-secondary">View Source Code</a>
+                <a href="https://github.com/chrissiefken/osbal" target="_blank" rel="noopener" class="btn btn-secondary">View Source Code</a>
             </div>
         </header>
 
@@ -902,7 +917,7 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
                         Config Syntax Validator
                     </h3>
-                    <p>Validate compilation syntax before reloads. Invokes the official `haproxy -c` config check directly from the web console, preventing bad parameters from crashing active services.</p>
+                    <p>Validate compilation syntax before reloads. Invokes the official <code>haproxy -c</code> config check directly from the web console, preventing bad parameters from crashing active services.</p>
                 </div>
                 <div class="card-glass">
                     <h3 style="color: var(--accent); display:flex; align-items:center; gap:8px;">
@@ -920,8 +935,8 @@
             <p>Ready to deploy? Copy the script below to install system dependencies, download the OSBal interface, configure system permissions, and launch the web server automatically.</p>
             
             <div class="code-box">
-                <span id="install-cmd">curl -sSL https://raw.githubusercontent.com/chrissiefken/osbal/master/scripts/deploy.sh | bash</span>
-                <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('install-cmd').innerText); alert('Copied deployment script!');" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">Copy</button>
+                <span id="install-cmd">curl -sSL https://raw.githubusercontent.com/chrissiefken/osbal/master/scripts/deploy.sh | sudo bash</span>
+                <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('install-cmd').innerText); const b=this; b.innerText='Copied!'; setTimeout(()=>b.innerText='Copy',2000);" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">Copy</button>
             </div>
         </section>
 
@@ -961,7 +976,7 @@
                     </p>
                     
                     <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--accent); margin-bottom:10px;">HTTP Response Schema (200 OK):</h4>
-                    <div style="background: #060913; border: 1px solid var(--border-color); padding: 16px; border-radius: 8px; font-family: monospace; font-size: 0.8rem; color: #f8fafc; overflow-x: auto; margin-bottom: 20px; max-height: 250px; overflow-y: auto;">
+                    <div style="background: #060913; border: 1px solid var(--border-color); padding: 16px; border-radius: 8px; font-family: monospace; font-size: 0.8rem; color: #f8fafc; overflow-x: auto; margin-bottom: 20px; max-height: 250px; overflow-y: auto; white-space: pre;">
 {
   "success": true,
   "config": {
@@ -995,12 +1010,11 @@
     "ssl": {
       "example.com": {
         "name": "example.com",
-        "cert_pem": "-----BEGIN CERTIFICATE-----\n...",
-        "key_pem": "-----BEGIN PRIVATE KEY-----\n...",
+        "pemPath": "/etc/stunnel/certs/example.com.pem",
         "bindIp": "*",
         "bindPort": 443,
         "targetPort": 80,
-        "pemPath": "/etc/stunnel/certs/example.com.pem"
+        "pem_content": "-----BEGIN CERTIFICATE-----\n...\n-----BEGIN PRIVATE KEY-----\n..."
       }
     },
     "blacklist": [
@@ -1042,7 +1056,7 @@
                     </div>
 
                     <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--accent); margin-bottom:10px;">HTTP Request Payload format:</h4>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom:10px;">Send a JSON payload matching the structure exported by the GET endpoint (with optional services, ssl, blacklist, or ha_settings objects).</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom:10px;">Send a JSON payload matching the inner <code>config</code> object exported by the GET endpoint (with optional top-level <code>services</code>, <code>ssl</code>, <code>blacklist</code>, or <code>ha_settings</code> objects).</p>
 
                     <h5 style="margin-bottom: 6px; font-size: 0.8rem; text-transform: uppercase; color: var(--accent);">Example cURL Command:</h5>
                     <div style="background: #060913; border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 8px; font-family: monospace; font-size: 0.75rem; color: #10b981; overflow-x: auto; white-space: nowrap; margin-bottom:20px;">
@@ -1316,7 +1330,7 @@
                     </div>
 
                     <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--accent); margin-bottom:10px;">HTTP Response Schema (200 OK):</h4>
-                    <div style="background: #060913; border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 8px; font-family: monospace; font-size: 0.80rem; color: #fff; overflow-x: auto;">
+                    <div style="background: #060913; border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 8px; font-family: monospace; font-size: 0.80rem; color: #fff; overflow-x: auto; white-space: pre;">
 {
   "success": true,
   "message": "Configuration synchronized and reloaded successfully."
@@ -1395,16 +1409,16 @@
                 Looking for Enterprise Support?
             </h2>
             <p style="max-width: 750px; margin: 15px auto; color: var(--text-muted); line-height: 1.6; font-size: 0.98rem;">
-                Need help deploying OSbal in highly sensitive corporate environments or scaling out to cloud infrastructures? The OSecure team provides dedicated enterprise support contracts, design consulting, and security escalation SLA response. 
+                Need help deploying OSBal in highly sensitive corporate environments or scaling out to cloud infrastructures? The OSecure team provides dedicated enterprise support contracts, design consulting, and security escalation SLA response. 
             </p>
             <p style="max-width: 750px; margin: 10px auto 30px; color: var(--text-muted); line-height: 1.6; font-size: 0.98rem;">
                 Unlock advanced machine-learning capabilities, time-series exfiltration defense, and automated edge synchronization to AWS WAF & GCP Armor with the OSecure addon integration.
             </p>
             <div style="display:flex; justify-content:center; gap: 16px; flex-wrap: wrap;">
-                <a href="https://osecure.io/docs.html" target="_blank" class="btn btn-primary" style="padding: 12px 28px; font-weight:600; font-size:0.95rem; border-radius:10px; box-shadow: 0 4px 15px rgba(155, 81, 224, 0.3); text-decoration: none; color: #fff;">
+                <a href="https://osecure.io/docs.html" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 12px 28px; font-weight:600; font-size:0.95rem; border-radius:10px; box-shadow: 0 4px 15px rgba(155, 81, 224, 0.3); text-decoration: none; color: #fff;">
                     Get OSecure Support
                 </a>
-                <a href="https://osecure.io/" target="_blank" class="btn btn-secondary" style="padding: 12px 28px; font-weight:600; font-size:0.95rem; border-radius:10px; border:1px solid rgba(255,255,255,0.15); text-decoration: none; color: #fff;">
+                <a href="https://osecure.io/" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 12px 28px; font-weight:600; font-size:0.95rem; border-radius:10px; border:1px solid rgba(255,255,255,0.15); text-decoration: none; color: #fff;">
                     Explore OSecure AI
                 </a>
             </div>

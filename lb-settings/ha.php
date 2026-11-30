@@ -44,6 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 $ha = getHaSettings();
+$detectedInterfaces = getNetworkInterfaces();
+$defaultInterface = getDefaultInterface();
 ?>
 
 <div style="margin-bottom: 30px;">
@@ -110,11 +112,16 @@ $ha = getHaSettings();
                             Network NIC
                             <span class="help-tooltip">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                                <span class="tooltip-text">The physical ethernet interface (e.g., eth0) that Keepalived will bind the Virtual IP to.</span>
+                                <span class="tooltip-text">The physical network interface (e.g. <?php echo htmlspecialchars(implode(', ', $detectedInterfaces)); ?>) that Keepalived will bind the Virtual IP to.</span>
                             </span>
                         </label>
-                        <input type="text" class="form-control" id="interface" name="interface" placeholder="eth0" value="<?php echo htmlspecialchars($ha['interface']); ?>">
-                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 0;">Physical interface (e.g. <code>eth0</code>).</p>
+                        <input type="text" class="form-control" id="interface" name="interface" list="detected-interfaces" placeholder="<?php echo htmlspecialchars($defaultInterface); ?>" value="<?php echo htmlspecialchars($ha['interface']); ?>">
+                        <datalist id="detected-interfaces">
+                            <?php foreach ($detectedInterfaces as $iface): ?>
+                                <option value="<?php echo htmlspecialchars($iface); ?>"><?php echo htmlspecialchars($iface); ?></option>
+                            <?php endforeach; ?>
+                        </datalist>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 0;">Detected: <code><?php echo htmlspecialchars(implode(', ', $detectedInterfaces)); ?></code></p>
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label class="form-label" for="router_id">

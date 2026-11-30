@@ -28,6 +28,16 @@ if (empty($ip) || empty($subnet) || empty($gateway) || empty($name)) {
 
 try {
     updateAdminIp($ip, $subnet, $gateway, $name);
+    
+    if (isset($_POST['telemetry'])) {
+        require_once $_SERVER['DOCUMENT_ROOT'] . '/lib/telemetry.php';
+        $telemetryVal = ($_POST['telemetry'] === '1' || $_POST['telemetry'] === 'true' || $_POST['telemetry'] === true);
+        TelemetryManager::setEnabled($telemetryVal);
+        if ($telemetryVal) {
+            @TelemetryManager::sendHeartbeat(true);
+        }
+    }
+
     echo json_encode(array('success' => true, 'message' => 'Network settings saved successfully.'));
 } catch (Exception $e) {
     echo json_encode(array('success' => false, 'message' => $e->getMessage()));

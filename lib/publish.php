@@ -38,13 +38,13 @@ function publishConfigs($triggerSync = true) {
     if ($ha['enabled'] && !empty($ha['virtual_ip'])) {
         $role = $ha['role']; // MASTER or BACKUP
         $priority = ($role === 'MASTER') ? 101 : 100;
-        writeKeepalivedConfig($ha['virtual_ip'], $ha['interface'], $role, $ha['router_id'], $priority, true);
+        $interface = !empty($ha['interface']) ? $ha['interface'] : getDefaultInterface();
+        $routerId = !empty($ha['router_id']) ? intval($ha['router_id']) : 51;
+        $authPass = !empty($ha['auth_pass']) ? $ha['auth_pass'] : 'osbal_vrrp';
+        writeKeepalivedConfig($ha['virtual_ip'], $interface, $role, $routerId, $priority, $authPass, true);
     } else {
-        // Fallback to standalone Keepalived if management IP exists
-        $netSettings = getAdminSettings();
-        if (!empty($netSettings['ip'])) {
-            writeKeepalivedConfig($netSettings['ip'], 'eth0', 'MASTER', 51, 101, true);
-        }
+        // High Availability is disabled: clean Keepalived config and reload to release any VIP
+        clearKeepalivedConfig(true);
     }
 
     // 4. Clear pending changes flag

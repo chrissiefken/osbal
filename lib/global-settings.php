@@ -1,7 +1,8 @@
 <?php
 // global server configuration settings are here
 class config {
-    const VERSION = '1.4.4';
+    const VERSION = '1.4.7';
+    const DEFAULT_TELEMETRY_ENDPOINT = 'https://osecure.io/api/v1/ping';
     
     // Determine the path to a writable settings directory
     public static function getConfigDir() {
@@ -36,6 +37,8 @@ class config {
     const adminIpSettings = 'adminIp.json';
     const haPartner = 'partner.json';
     const lbServices = 'services.json';
+    const telemetryFile = 'telemetry.json';
+    const instanceFile = 'instance.json';
 
     // Environment/System settings
     public static function getHaproxyCfg() {

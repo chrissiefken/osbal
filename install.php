@@ -160,6 +160,20 @@ if ($permissions_error) {
                     </div>
                 </div>
             </div>
+
+            <h4 style="border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 16px; margin-top: 24px; color: var(--accent);">Community & Telemetry</h4>
+            <div class="form-group" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 16px 20px; border-radius: 12px; margin-bottom: 20px;">
+                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; color: var(--text-main); font-size: 0.9rem; margin-bottom: 0;">
+                    <input type="checkbox" id="telemetry-optin" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer;">
+                    <div>
+                        <strong>Send anonymous usage statistics to help improve OSBal</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
+                            Helps us track active deployments, hardware architectures (e.g. Raspberry Pi vs x86), and version distribution. 
+                            <strong>Strictly zero private data:</strong> no IP addresses, hostnames, passwords, certificates, or traffic content are ever collected.
+                        </div>
+                    </div>
+                </label>
+            </div>
         </form>
 
         <div style="display:flex; justify-content:space-between; margin-top:30px;">
@@ -182,6 +196,8 @@ if ($permissions_error) {
                 <div id="summary-hostname" style="font-weight: 500;"></div>
                 <div style="color: var(--text-muted);">IP / Subnet:</div>
                 <div id="summary-ip" style="font-weight: 500;"></div>
+                <div style="color: var(--text-muted);">Telemetry:</div>
+                <div id="summary-telemetry" style="font-weight: 500;"></div>
             </div>
         </div>
 
@@ -235,6 +251,7 @@ $(function() {
         } else {
             $('#summary-ip').text('Using current OS settings');
         }
+        $('#summary-telemetry').text($('#telemetry-optin').is(':checked') ? 'Enabled (Anonymous)' : 'Disabled');
 
         $('#step-2').hide();
         $('#step-3').show();
@@ -268,6 +285,7 @@ $(function() {
         var subnetVal = $('#subnet').val();
         var gatewayVal = $('#gateway').val();
         var nameVal = $('#name').val();
+        var telemetryVal = $('#telemetry-optin').is(':checked') ? '1' : '0';
 
         // If keeping settings, pass current default placeholders
         if ($('input[name="networkMode"]:checked').val() === 'keep') {
@@ -294,7 +312,8 @@ $(function() {
                         ip: ipVal,
                         subnet: subnetVal,
                         gateway: gatewayVal,
-                        name: nameVal
+                        name: nameVal,
+                        telemetry: telemetryVal
                     }
                 }).done(function(netRes) {
                     if (netRes.success) {
